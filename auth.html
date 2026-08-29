@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Messenger - Вход</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Добавьте после login-form -->
+<div id="banned-message" style="display:none; background:#fee; padding:12px; border-radius:12px; margin-top:15px; text-align:center;">
+    <span>🚫</span>
+    <p id="banned-reason" style="margin-top:5px; color:#e74c3c;"></p>
+</div>
+        <div class="auth-card">
+            <div class="logo">
+                <span>💬</span>
+                <h1>Style</h1>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="login">Вход</button>
+                <button class="tab-btn" data-tab="register">Регистрация</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <input type="text" id="login-username" placeholder="Username" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" placeholder="Пароль" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="avatar-selector">
+                    <label>Выбери аватарку:</label>
+                    <div class="avatars-grid" id="avatars-grid"></div>
+                    <input type="hidden" id="selected-avatar" value="🐕">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="reg-username" placeholder="Username" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="reg-name" placeholder="Имя" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="reg-email" placeholder="Email" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-password" placeholder="Пароль" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+
+            <div class="error-message" id="error-message"></div>
+        </div>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>

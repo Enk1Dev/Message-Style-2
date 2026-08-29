@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0088cc">
+    <title>Style Messenger</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="macos-window">
+        <div class="titlebar">
+            <div class="traffic-lights">
+                <div class="close"></div>
+                <div class="minimize"></div>
+                <div class="zoom"></div>
+            </div>
+            <div class="title">Style Messenger</div>
+            <div class="right-controls">
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+        </div>
+        
+        <div class="chat-container">
+            <div class="sidebar" id="sidebar">
+                <div class="user-profile" id="user-profile"></div>
+                <div class="online-users">
+                    <h3>🟢 Онлайн <span id="online-count">0</span></h3>
+                    <div id="online-users-list"></div>
+                </div>
+                <div class="all-users">
+                    <h3>👥 Все пользователи</h3>
+                    <div id="all-users-list"></div>
+                </div>
+            </div>
+            
+            <div class="chat-main">
+                <div class="messages-area" id="messages-area">
+                    <div class="welcome-message">
+                        <span>💬</span>
+                        <p>Добро пожаловать в Style Messenger!</p>
+                    </div>
+                </div>
+                
+                <div class="typing-indicator" id="typing-indicator"></div>
+                
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <button class="emoji-btn" id="emoji-btn">😊</button>
+                        <button class="attach-btn" id="attach-btn">📎</button>
+                        <!-- Новая кнопка голосовых сообщений -->
+                        <button class="voice-btn" id="voice-btn">🎤</button>
+                        <input type="file" id="file-input" accept="image/*,video/*,audio/*,application/pdf,text/plain" style="display:none" multiple>
+                        <input type="text" id="message-input" placeholder="Сообщение..." autocomplete="off">
+                        <button id="send-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="emoji-picker" id="emoji-picker" style="display:none;">
+                        <div class="emoji-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mobile-menu-btn" id="mobile-menu-btn">☰</div>
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+    
+    <!-- Модальное окно записи голоса -->
+    <div class="voice-modal" id="voice-modal">
+        <div class="voice-modal-content">
+            <div class="voice-timer" id="voice-timer">0:00</div>
+            <div class="voice-wave" id="voice-wave">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="voice-buttons">
+                <button class="voice-cancel" id="voice-cancel">Отмена</button>
+                <button class="voice-send" id="voice-send">Отправить 📤</button>
+            </div>
+            <div class="voice-hint">Запись...</div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

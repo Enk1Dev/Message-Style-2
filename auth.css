@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card {
+    background: white;
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo span {
+    font-size: 48px;
+}
+
+.logo h1 {
+    font-size: 28px;
+    color: #0088cc;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    background: #e4e6eb;
+    padding: 4px;
+    border-radius: 40px;
+    margin-bottom: 24px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 8px;
+    background: none;
+    border: none;
+    border-radius: 40px;
+    font-size: 15px;
+    cursor: pointer;
+    color: #65676b;
+}
+
+.tab-btn.active {
+    background: white;
+    color: #0088cc;
+    font-weight: 500;
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e4e6eb;
+    border-radius: 14px;
+    font-size: 15px;
+    background: white;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #0088cc;
+    box-shadow: 0 0 0 2px rgba(0,136,204,0.2);
+}
+
+.avatar-selector {
+    margin-bottom: 20px;
+}
+
+.avatars-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.avatar-option {
+    font-size: 32px;
+    text-align: center;
+    padding: 8px;
+    background: #f0f2f5;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.avatar-option.selected {
+    background: #0088cc;
+    transform: scale(1.05);
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background: #0088cc;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.error-message {
+    margin-top: 16px;
+    padding: 12px;
+    background: #fee;
+    color: #e74c3c;
+    border-radius: 12px;
+    text-align: center;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 24px;
+    }
+    .avatars-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .avatar-option {
+        font-size: 28px;
+    }
+}
